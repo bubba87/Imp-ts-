@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comparaison fiscale 2025 — VD / FR / BE</title>
+<style>
+:root {
+  --vd: #2e7d32;
+  --fr: #1565c0;
+  --be: #c62828;
+  --bg: #f5f5f5;
+  --card: #fff;
+  --text: #212121;
+  --muted: #757575;
+  --border: #e0e0e0;
+  --radius: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+header {
+  background: linear-gradient(135deg, var(--vd), var(--fr), var(--be));
+  color: #fff;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+header h1 { font-size: 1.25rem; font-weight: 700; }
+header p { font-size: .8rem; opacity: .85; margin-top: .25rem; }
+
+/* Tabs */
+.tabs {
+  display: flex;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 72px;
+  z-index: 99;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tab {
+  flex: 1;
+  min-width: 0;
+  padding: .75rem .5rem;
+  text-align: center;
+  font-size: .85rem;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.tab.active { border-bottom-color: var(--vd); color: var(--text); }
+.tab[data-canton="vd"].active { border-bottom-color: var(--vd); }
+.tab[data-canton="fr"].active { border-bottom-color: var(--fr); }
+.tab[data-canton="be"].active { border-bottom-color: var(--be); }
+.tab[data-canton="compare"].active { border-bottom-color: #ff8f00; }
+
+/* Panels */
+.panel { display: none; padding: .75rem; }
+.panel.active { display: block; }
+
+/* Search / Filter */
+.search-bar {
+  position: sticky;
+  top: 115px;
+  z-index: 98;
+  background: var(--bg);
+  padding: .5rem .75rem;
+}
+.search-bar input {
+  width: 100%;
+  padding: .6rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: .95rem;
+  background: var(--card);
+  outline: none;
+}
+.search-bar input:focus { border-color: #90caf9; box-shadow: 0 0 0 3px rgba(21,101,192,.15); }
+
+/* Info Cards */
+.info-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin: .5rem 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+.info-card h3 { font-size: 1rem; margin-bottom: .5rem; }
+.info-card .kv { display: flex; justify-content: space-between; padding: .25rem 0; font-size: .85rem; }
+.info-card .kv .label { color: var(--muted); }
+.info-card .kv .val { font-weight: 600; }
+
+/* Canton header badge */
+.canton-badge {
+  display: inline-block;
+  padding: .15rem .5rem;
+  border-radius: 4px;
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 700;
+  margin-bottom: .5rem;
+}
+.canton-badge.vd { background: var(--vd); }
+.canton-badge.fr { background: var(--fr); }
+.canton-badge.be { background: var(--be); }
+
+/* Table */
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: .5rem 0;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .82rem;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  background: #fafafa;
+  padding: .6rem .5rem;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid var(--border);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+thead th:hover { background: #f0f0f0; }
+thead th .sort-arrow { font-size: .65rem; margin-left: .2rem; opacity: .4; }
+thead th.sorted .sort-arrow { opacity: 1; }
+tbody td {
+  padding: .5rem;
+  border-bottom: 1px solid var(--border);
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #f9f9f9; }
+.tax-bar {
+  display: inline-block;
+  height: 6px;
+  border-radius: 3px;
+  vertical-align: middle;
+  margin-right: .4rem;
+}
+.count-badge {
+  display: inline-block;
+  background: #e0e0e0;
+  color: var(--text);
+  padding: .1rem .4rem;
+  border-radius: 10px;
+  font-size: .7rem;
+  margin-left: .3rem;
+}
+
+/* Compare panel */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .75rem;
+  margin: .5rem 0;
+}
+@media (min-width: 768px) {
+  .compare-grid { grid-template-columns: 1fr 1fr 1fr; }
+}
+.stat-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+  text-align: center;
+}
+.stat-card .big { font-size: 1.8rem; font-weight: 700; }
+.stat-card .sub { font-size: .8rem; color: var(--muted); }
+
+/* Legend */
+.legend {
+  font-size: .75rem;
+  color: var(--muted);
+  padding: .5rem .75rem;
+  text-align: center;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-size: .75rem;
+  color: var(--muted);
+}
+footer a { color: var(--fr); }
+
+/* Sort highlight */
+.highlight { background: #fff9c4 !important; }
+
+/* Responsive tweaks */
+@media (min-width: 768px) {
+  header h1 { font-size: 1.5rem; }
+  .panel { padding: 1rem 2rem; }
+  table { font-size: .88rem; }
+}
+@media (min-width: 1024px) {
+  .panel { max-width: 1100px; margin: 0 auto; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Taux d'imposition communaux 2025</h1>
+  <p>Cantons de Vaud, Fribourg et Berne</p>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-canton="compare" role="tab">Vue d'ensemble</button>
+  <button class="tab" data-canton="vd" role="tab">Vaud</button>
+  <button class="tab" data-canton="fr" role="tab">Fribourg</button>
+  <button class="tab" data-canton="be" role="tab">Berne</button>
+</nav>
+
+<!-- ============ COMPARE PANEL ============ -->
+<section class="panel active" id="panel-compare">
+  <div class="info-card">
+    <h3>Systeme fiscal suisse — Rappel</h3>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:.5rem;">
+      L'impot sur le revenu est preleve a trois niveaux : federal, cantonal et communal.
+      Le taux communal est un coefficient multiplicateur applique sur l'impot de base (VD/FR) ou sur l'impot simple (BE).
+    </p>
+    <div class="kv"><span class="label">Impot federal direct (IFD)</span><span class="val">Max. 11.5 % — identique partout</span></div>
+  </div>
+
+  <div class="compare-grid" id="canton-summary"></div>
+
+  <h3 style="margin:1rem 0 .5rem;font-size:1rem;">Top 5 communes les moins imposees (par canton)</h3>
+  <div class="table-wrap">
+    <table id="top5-low">
+      <thead><tr><th>Commune</th><th>Canton</th><th>District</th><th>Taux communal</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <h3 style="margin:1rem 0 .5rem;font-size:1rem;">Top 5 communes les plus imposees (par canton)</h3>
+  <div class="table-wrap">
+    <table id="top5-high">
+      <thead><tr><th>Commune</th><th>Canton</th><th>District</th><th>Taux communal</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="info-card" style="margin-top:1rem;">
+    <h3>Simulation indicative — Revenu brut CHF 100'000</h3>
+    <p style="font-size:.8rem;color:var(--muted);margin-bottom:.75rem;">
+      Estimations basees sur les baremes 2025 (impot federal + cantonal + communal, hors cotisations sociales). Sans confession.
+    </p>
+    <table style="width:100%;font-size:.82rem;">
+      <thead>
+        <tr><th></th><th>Lausanne</th><th>Fribourg</th><th>Berne</th></tr>
+      </thead>
+      <tbody>
+        <tr><td style="color:var(--muted)">Celibataire</td><td>~17'500 CHF</td><td>~16'800 CHF</td><td>~16'200 CHF</td></tr>
+        <tr><td style="color:var(--muted)">Taux effectif</td><td>~22-24 %</td><td>~20-22 %</td><td>~21-23 %</td></tr>
+        <tr><td style="color:var(--muted)">Divorce, 2 enf.</td><td>~10'500 CHF</td><td>~10'000 CHF</td><td>~9'500 CHF</td></tr>
+        <tr><td style="color:var(--muted)">Taux effectif</td><td>~14-17 %</td><td>~13-16 %</td><td>~13-16 %</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ CANTON PANELS ============ -->
+<section class="panel" id="panel-vd">
+  <div class="search-bar"><input type="text" id="search-vd" placeholder="Rechercher une commune vaudoise..."></div>
+  <div class="info-card">
+    <span class="canton-badge vd">VD</span>
+    <h3>Canton de Vaud</h3>
+    <div class="kv"><span class="label">Coefficient cantonal</span><span class="val">155 %</span></div>
+    <div class="kv"><span class="label">Rabais cantonal 2025</span><span class="val">4 % (sur revenu)</span></div>
+    <div class="kv"><span class="label">Nombre de communes</span><span class="val" id="count-vd">—</span></div>
+    <div class="kv"><span class="label">Taux min / max</span><span class="val" id="range-vd">—</span></div>
+  </div>
+  <div class="table-wrap">
+    <table id="table-vd">
+      <thead>
+        <tr>
+          <th data-sort="commune">Commune <span class="sort-arrow">▼</span></th>
+          <th data-sort="district">District <span class="sort-arrow">▼</span></th>
+          <th data-sort="rate">Taux % <span class="sort-arrow">▼</span></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel" id="panel-fr">
+  <div class="search-bar"><input type="text" id="search-fr" placeholder="Rechercher une commune fribourgeoise..."></div>
+  <div class="info-card">
+    <span class="canton-badge fr">FR</span>
+    <h3>Canton de Fribourg</h3>
+    <div class="kv"><span class="label">Coefficient cantonal (revenu)</span><span class="val">96 %</span></div>
+    <div class="kv"><span class="label">Coefficient cantonal (fortune)</span><span class="val">100 %</span></div>
+    <div class="kv"><span class="label">Nombre de communes</span><span class="val" id="count-fr">—</span></div>
+    <div class="kv"><span class="label">Coefficient min / max</span><span class="val" id="range-fr">—</span></div>
+  </div>
+  <div class="table-wrap">
+    <table id="table-fr">
+      <thead>
+        <tr>
+          <th data-sort="commune">Commune <span class="sort-arrow">▼</span></th>
+          <th data-sort="district">District <span class="sort-arrow">▼</span></th>
+          <th data-sort="rate">Coeff. % <span class="sort-arrow">▼</span></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel" id="panel-be">
+  <div class="search-bar"><input type="text" id="search-be" placeholder="Rechercher une commune bernoise..."></div>
+  <div class="info-card">
+    <span class="canton-badge be">BE</span>
+    <h3>Canton de Berne</h3>
+    <div class="kv"><span class="label">Steueranlage cantonale (PP)</span><span class="val">2.975</span></div>
+    <div class="kv"><span class="label">Steueranlage cantonale (PM)</span><span class="val">2.620</span></div>
+    <div class="kv"><span class="label">Nombre de communes</span><span class="val" id="count-be">—</span></div>
+    <div class="kv"><span class="label">Steueranlage min / max</span><span class="val" id="range-be">—</span></div>
+  </div>
+  <div class="table-wrap">
+    <table id="table-be">
+      <thead>
+        <tr>
+          <th data-sort="commune">Commune <span class="sort-arrow">▼</span></th>
+          <th data-sort="district">District <span class="sort-arrow">▼</span></th>
+          <th data-sort="rate">Steueranl. <span class="sort-arrow">▼</span></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<p class="legend">
+  Sources : vd.ch, fr.ch, sv.fin.be.ch — Donnees indicatives, annee fiscale 2025.<br>
+  Les barres colorees representent le taux relatif au sein du canton (vert = bas, rouge = eleve).
+</p>
+
+<footer>
+  Donnees compilees le 20 fevrier 2026. Annee fiscale 2025.<br>
+  Sources : <a href="https://www.vd.ch/etat-droit-finances/communes/finances-communales/arretes-dimposition-et-tableaux-des-impots-communaux">Etat de Vaud</a>,
+  <a href="https://www.fr.ch/diaf/scom/diverses-statistiques-communales/coefficients-et-taux-dimpots-communaux">Etat de Fribourg</a>,
+  <a href="https://www.sv.fin.be.ch/fr/start/themen/steuern-berechnen/steueranlagen.html">Canton de Berne</a>
+</footer>
+
+<script>
+// ===== DATA =====
+const DATA_VD = [
+['Aigle','Aigle',79.0],
+['Bex','Aigle',79.0],
+['Chessel','Aigle',73.0],
+['Corbeyrier','Aigle',80.0],
+['Gryon','Aigle',73.5],
+['Lavey-Morcles','Aigle',75.0],
+['Leysin','Aigle',74.0],
+['Noville','Aigle',72.0],
+['Ollon','Aigle',71.0],
+['Ormont-Dessous','Aigle',79.0],
+['Ormont-Dessus','Aigle',74.0],
+['Rennaz','Aigle',63.0],
+['Roche (VD)','Aigle',74.0],
+['Villeneuve (VD)','Aigle',77.0],
+['Yvorne','Aigle',72.0],
+['Avenches','Broye-Vully',79.0],
+['Boulens','Broye-Vully',76.0],
+['Bussy-sur-Moudon','Broye-Vully',79.0],
+['Cerniaz','Broye-Vully',79.0],
+['Champtauroz','Broye-Vully',78.0],
+['Chapelle-sur-Moudon','Broye-Vully',79.0],
+['Chavannes-sur-Moudon','Broye-Vully',79.5],
+['Chesalles-sur-Moudon','Broye-Vully',79.0],
+['Chevroux','Broye-Vully',76.5],
+['Combremont-le-Grand','Broye-Vully',78.0],
+['Combremont-le-Petit','Broye-Vully',78.0],
+['Corcelles-le-Jorat','Broye-Vully',75.5],
+['Corcelles-près-Payerne','Broye-Vully',79.0],
+['Cremin','Broye-Vully',79.0],
+['Cudrefin','Broye-Vully',81.0],
+['Curtilles','Broye-Vully',77.0],
+['Denezy','Broye-Vully',78.0],
+['Dompierre (VD)','Broye-Vully',79.0],
+['Faoug','Broye-Vully',76.0],
+['Ferlens','Broye-Vully',76.0],
+['Grandcour','Broye-Vully',79.0],
+['Granges-près-Marnand','Broye-Vully',79.0],
+['Henniez','Broye-Vully',75.0],
+['Hermenches','Broye-Vully',75.5],
+['Jorat-Menthue','Broye-Vully',76.0],
+['Jorat-Mézières','Broye-Vully',76.0],
+['Lovatens','Broye-Vully',79.0],
+['Lucens','Broye-Vully',79.0],
+['Missy','Broye-Vully',73.0],
+['Montanaire','Broye-Vully',76.0],
+['Montilliez','Broye-Vully',76.0],
+['Moudon','Broye-Vully',79.0],
+['Neyruz-sur-Moudon','Broye-Vully',79.0],
+['Oleyres','Broye-Vully',77.0],
+['Payerne','Broye-Vully',79.5],
+['Peyres-Possens','Broye-Vully',78.0],
+['Prévonloup','Broye-Vully',78.0],
+['Ropraz','Broye-Vully',75.5],
+['Rossenges','Broye-Vully',78.0],
+['Sarzens','Broye-Vully',77.0],
+['Sottens','Broye-Vully',76.0],
+['Syens','Broye-Vully',78.0],
+['Thierrens','Broye-Vully',76.0],
+['Tréytorrens (Payerne)','Broye-Vully',79.0],
+['Valbroye','Broye-Vully',77.0],
+['Villars-le-Comte','Broye-Vully',79.0],
+['Vuissens','Broye-Vully',79.0],
+['Vulliens','Broye-Vully',77.0],
+['Vully-les-Lacs','Broye-Vully',75.0],
+['Assens','Gros-de-Vaud',73.0],
+['Bercher','Gros-de-Vaud',76.0],
+['Bettens','Gros-de-Vaud',70.0],
+['Bioley-Orjulaz','Gros-de-Vaud',72.0],
+['Bottens','Gros-de-Vaud',70.0],
+['Boussens','Gros-de-Vaud',70.0],
+['Bretigny-sur-Morrens','Gros-de-Vaud',68.0],
+['Cheseaux-sur-Lausanne','Gros-de-Vaud',65.0],
+['Cugy (VD)','Gros-de-Vaud',66.0],
+['Daillens','Gros-de-Vaud',69.0],
+['Echallens','Gros-de-Vaud',72.0],
+['Essertines-sur-Yverdon','Gros-de-Vaud',73.0],
+['Etagnières','Gros-de-Vaud',67.0],
+['Fey','Gros-de-Vaud',73.0],
+['Goumoëns','Gros-de-Vaud',73.0],
+['Jouxtens-Mézery','Gros-de-Vaud',58.0],
+['Le Mont-sur-Lausanne','Gros-de-Vaud',67.0],
+['Morrens (VD)','Gros-de-Vaud',66.5],
+['Oppens','Gros-de-Vaud',78.0],
+['Oulens-sous-Echallens','Gros-de-Vaud',72.0],
+['Pailly','Gros-de-Vaud',76.0],
+['Penthaz','Gros-de-Vaud',71.0],
+['Poliez-Pittet','Gros-de-Vaud',73.0],
+['Poliez-le-Grand','Gros-de-Vaud',73.0],
+['Romanel-sur-Lausanne','Gros-de-Vaud',65.0],
+['Rueyres','Gros-de-Vaud',75.0],
+['Saint-Barthélemy (VD)','Gros-de-Vaud',72.0],
+['Sullens','Gros-de-Vaud',68.0],
+['Vuarrens','Gros-de-Vaud',74.0],
+['Agiez','Jura-Nord vaudois',75.0],
+['Arnex-sur-Orbe','Jura-Nord vaudois',74.0],
+['Ballaigues','Jura-Nord vaudois',77.0],
+['Baulmes','Jura-Nord vaudois',79.5],
+['Bavois','Jura-Nord vaudois',74.0],
+['Belmont-sur-Yverdon','Jura-Nord vaudois',74.0],
+['Bioley-Magnoux','Jura-Nord vaudois',75.0],
+['Bofflens','Jura-Nord vaudois',76.0],
+['Bonvillars','Jura-Nord vaudois',75.0],
+['Bretonnières','Jura-Nord vaudois',76.0],
+['Bullet','Jura-Nord vaudois',78.0],
+['Chamblon','Jura-Nord vaudois',72.0],
+['Champagne','Jura-Nord vaudois',74.0],
+['Champvent','Jura-Nord vaudois',74.0],
+['Chavannes-le-Chêne','Jura-Nord vaudois',79.0],
+['Cheseaux-Noréaz','Jura-Nord vaudois',72.0],
+['Chêne-Pâquier','Jura-Nord vaudois',79.0],
+['Concise','Jura-Nord vaudois',78.0],
+['Corcelles-près-Concise','Jura-Nord vaudois',76.0],
+['Cronay','Jura-Nord vaudois',74.0],
+['Croy','Jura-Nord vaudois',76.0],
+['Cuarny','Jura-Nord vaudois',73.0],
+['Donneloye','Jura-Nord vaudois',79.0],
+['Démoret','Jura-Nord vaudois',78.0],
+['Essert-Pittet','Jura-Nord vaudois',74.0],
+['Fiez','Jura-Nord vaudois',76.0],
+['Fontaines-sur-Grandson','Jura-Nord vaudois',77.0],
+['Fontanezier','Jura-Nord vaudois',79.0],
+['Giez','Jura-Nord vaudois',74.0],
+['Grandevent','Jura-Nord vaudois',77.0],
+['Grandson','Jura-Nord vaudois',77.5],
+['Gressy','Jura-Nord vaudois',76.0],
+['Juriens','Jura-Nord vaudois',76.0],
+['L\'Abbaye','Jura-Nord vaudois',74.0],
+['L\'Abergement','Jura-Nord vaudois',76.0],
+['La Praz','Jura-Nord vaudois',75.0],
+['Le Chenit','Jura-Nord vaudois',68.0],
+['Le Lieu','Jura-Nord vaudois',72.0],
+['Les Clées','Jura-Nord vaudois',77.0],
+['Lignerolle','Jura-Nord vaudois',76.5],
+['Mathod','Jura-Nord vaudois',72.0],
+['Mauborget','Jura-Nord vaudois',79.0],
+['Molondin','Jura-Nord vaudois',79.0],
+['Montagny-près-Yverdon','Jura-Nord vaudois',73.0],
+['Montcherand','Jura-Nord vaudois',76.0],
+['Mutrux','Jura-Nord vaudois',76.0],
+['Mézery-près-Donneloye','Jura-Nord vaudois',78.0],
+['Novalles','Jura-Nord vaudois',76.0],
+['Onnens (VD)','Jura-Nord vaudois',75.0],
+['Orbe','Jura-Nord vaudois',76.5],
+['Orges','Jura-Nord vaudois',75.0],
+['Orzens','Jura-Nord vaudois',74.0],
+['Pomy','Jura-Nord vaudois',73.0],
+['Prahins','Jura-Nord vaudois',77.0],
+['Premier','Jura-Nord vaudois',77.0],
+['Provence','Jura-Nord vaudois',75.0],
+['Rances','Jura-Nord vaudois',76.0],
+['Romainmôtier-Envy','Jura-Nord vaudois',76.0],
+['Rovray','Jura-Nord vaudois',79.0],
+['Sainte-Croix','Jura-Nord vaudois',81.0],
+['Sergey','Jura-Nord vaudois',77.0],
+['Suchy','Jura-Nord vaudois',74.0],
+['Suscévaz','Jura-Nord vaudois',74.0],
+['Treycovagnes','Jura-Nord vaudois',73.0],
+['Tévenon','Jura-Nord vaudois',79.0],
+['Valeyres-sous-Montagny','Jura-Nord vaudois',72.0],
+['Valeyres-sous-Rances','Jura-Nord vaudois',74.0],
+['Vallorbe','Jura-Nord vaudois',77.0],
+['Vaulion','Jura-Nord vaudois',76.0],
+['Villars-Epeney','Jura-Nord vaudois',79.0],
+['Vugelles-La Mothe','Jura-Nord vaudois',79.0],
+['Vuiteboeuf','Jura-Nord vaudois',78.0],
+['Yverdon-les-Bains','Jura-Nord vaudois',79.5],
+['Yvonand','Jura-Nord vaudois',77.0],
+['Lausanne','Lausanne',78.5],
+['Belmont-sur-Lausanne','Lavaux-Oron',66.0],
+['Bourg-en-Lavaux','Lavaux-Oron',66.0],
+['Chexbres','Lavaux-Oron',69.0],
+['Essertes','Lavaux-Oron',77.0],
+['Forel (Lavaux)','Lavaux-Oron',72.0],
+['Lutry','Lavaux-Oron',62.0],
+['Maracon','Lavaux-Oron',77.0],
+['Montpreveyres','Lavaux-Oron',76.0],
+['Oron','Lavaux-Oron',76.0],
+['Puidoux','Lavaux-Oron',73.0],
+['Pully','Lavaux-Oron',65.5],
+['Rivaz','Lavaux-Oron',67.0],
+['Saint-Saphorin (Lavaux)','Lavaux-Oron',67.0],
+['Savigny','Lavaux-Oron',71.0],
+['Servion','Lavaux-Oron',74.0],
+['Aclens','Morges',65.0],
+['Apples','Morges',73.5],
+['Aubonne','Morges',73.0],
+['Ballens','Morges',74.0],
+['Berolle','Morges',75.0],
+['Bière','Morges',72.0],
+['Bougy-Villars','Morges',67.0],
+['Buchillon','Morges',60.0],
+['Chavannes-le-Veyron','Morges',78.0],
+['Chigny','Morges',62.0],
+['Clarmont','Morges',73.0],
+['Colombier (VD)','Morges',73.0],
+['Cossonay','Morges',72.5],
+['Cottens (VD)','Morges',74.0],
+['Denens','Morges',66.0],
+['Denges','Morges',61.0],
+['Dizy','Morges',72.0],
+['Echichens','Morges',63.0],
+['Etoy','Morges',59.0],
+['Ferreyres','Morges',73.0],
+['Gimel','Morges',74.0],
+['Grancy','Morges',74.0],
+['Hautemorges','Morges',73.0],
+['L\'Isle','Morges',76.5],
+['La Sarraz','Morges',73.0],
+['Lavigny','Morges',66.0],
+['Lonay','Morges',66.0],
+['Lully (VD)','Morges',66.0],
+['Lussy-sur-Morges','Morges',67.0],
+['Mauraz','Morges',77.0],
+['Mex (VD)','Morges',66.0],
+['Moiry','Morges',74.0],
+['Mollens (VD)','Morges',74.0],
+['Mont-la-Ville','Morges',76.0],
+['Montricher','Morges',74.0],
+['Morges','Morges',71.5],
+['Orny','Morges',73.0],
+['Pampigny','Morges',73.0],
+['Pompaples','Morges',71.0],
+['Préverenges','Morges',62.5],
+['Reverolle','Morges',74.0],
+['Romanel-sur-Morges','Morges',72.0],
+['Saint-Livres','Morges',71.0],
+['Saint-Oyens','Morges',73.0],
+['Saint-Prex','Morges',63.0],
+['Saubraz','Morges',74.0],
+['Senarclens','Morges',73.0],
+['Sévery','Morges',72.0],
+['Tolochenaz','Morges',63.0],
+['Vaux-sur-Morges','Morges',71.0],
+['Villars-sous-Yens','Morges',70.0],
+['Vufflens-la-Ville','Morges',68.0],
+['Vufflens-le-Château','Morges',66.0],
+['Vullierens','Morges',70.0],
+['Yens','Morges',71.0],
+['Arnex-sur-Nyon','Nyon',63.0],
+['Arzier-Le Muids','Nyon',68.0],
+['Bassins','Nyon',69.0],
+['Begnins','Nyon',63.0],
+['Bogis-Bossey','Nyon',55.0],
+['Borex','Nyon',62.0],
+['Bursinel','Nyon',62.0],
+['Bursins','Nyon',66.0],
+['Burtigny','Nyon',68.0],
+['Chavannes-de-Bogis','Nyon',55.0],
+['Chavannes-des-Bois','Nyon',55.0],
+['Chéserex','Nyon',62.0],
+['Coinsins','Nyon',60.0],
+['Commugny','Nyon',59.5],
+['Coppet','Nyon',62.0],
+['Crans-près-Céligny','Nyon',56.0],
+['Crassier','Nyon',56.0],
+['Duillier','Nyon',62.0],
+['Dully','Nyon',62.0],
+['Essertines-sur-Rolle','Nyon',68.0],
+['Eysins','Nyon',59.0],
+['Founex','Nyon',56.0],
+['Genolier','Nyon',62.0],
+['Gilly','Nyon',65.0],
+['Gingins','Nyon',64.0],
+['Givrins','Nyon',64.0],
+['Gland','Nyon',65.0],
+['Grens','Nyon',63.0],
+['La Rippe','Nyon',58.0],
+['Le Vaud','Nyon',70.0],
+['Longirod','Nyon',72.0],
+['Luins','Nyon',63.0],
+['Marchissy','Nyon',70.0],
+['Mies','Nyon',50.0],
+['Mont-sur-Rolle','Nyon',65.0],
+['Nyon','Nyon',69.0],
+['Perroy','Nyon',62.0],
+['Prangins','Nyon',61.5],
+['Rolle','Nyon',65.0],
+['Saint-Cergue','Nyon',72.0],
+['Saint-George','Nyon',72.0],
+['Signy-Avenex','Nyon',59.0],
+['Tannay','Nyon',56.0],
+['Tartegnin','Nyon',63.0],
+['Trélex','Nyon',62.0],
+['Vich','Nyon',60.0],
+['Vinzel','Nyon',62.0],
+['Bussigny','Ouest lausannois',65.0],
+['Chavannes-près-Renens','Ouest lausannois',72.0],
+['Crissier','Ouest lausannois',62.0],
+['Ecublens (VD)','Ouest lausannois',68.0],
+['Prilly','Ouest lausannois',73.0],
+['Renens (VD)','Ouest lausannois',76.0],
+['Saint-Sulpice (VD)','Ouest lausannois',60.0],
+['Villars-Sainte-Croix','Ouest lausannois',60.0],
+['Blonay - Saint-Légier','Riviera-Pays-d\'Enhaut',68.0],
+['Chardonne','Riviera-Pays-d\'Enhaut',64.5],
+['Château-d\'Oex','Riviera-Pays-d\'Enhaut',78.0],
+['Corseaux','Riviera-Pays-d\'Enhaut',60.0],
+['Corsier-sur-Vevey','Riviera-Pays-d\'Enhaut',68.0],
+['Jongny','Riviera-Pays-d\'Enhaut',64.0],
+['La Tour-de-Peilz','Riviera-Pays-d\'Enhaut',71.0],
+['Montreux','Riviera-Pays-d\'Enhaut',73.5],
+['Rossinière','Riviera-Pays-d\'Enhaut',79.0],
+['Rougemont','Riviera-Pays-d\'Enhaut',74.0],
+['Vevey','Riviera-Pays-d\'Enhaut',79.5],
+['Veytaux','Riviera-Pays-d\'Enhaut',69.0]
+];
+
+const DATA_FR = [
+['Cheiry','Broye',100.0],
+['Cheyres-Châbles','Broye',90.0],
+['Cugy (FR)','Broye',95.0],
+['Delley-Portalban','Broye',85.0],
+['Domdidier','Broye',90.0],
+['Dompierre (FR)','Broye',100.0],
+['Estavayer','Broye',80.0],
+['Fétigny','Broye',90.0],
+['Gletterens','Broye',95.0],
+['Lully (FR)','Broye',100.0],
+['Ménières','Broye',100.0],
+['Montagny (FR)','Broye',85.0],
+['Morens (FR)','Broye',100.0],
+['Murist','Broye',100.0],
+['Nuvilly','Broye',100.0],
+['Saint-Aubin (FR)','Broye',85.0],
+['Sévaz','Broye',100.0],
+['Surpierre','Broye',100.0],
+['Vallon','Broye',100.0],
+['Vernay','Broye',100.0],
+['Auboranges','Glâne',100.0],
+['Billens-Hennens','Glâne',90.0],
+['Chapelle (Glâne)','Glâne',100.0],
+['Ecublens (FR)','Glâne',100.0],
+['La Folliaz','Glâne',100.0],
+['Le Flon','Glâne',100.0],
+['Mézières (FR)','Glâne',95.0],
+['Montet (Glâne)','Glâne',100.0],
+['Romont (FR)','Glâne',80.0],
+['Rue','Glâne',90.0],
+['Saint-Martin (FR)','Glâne',100.0],
+['Siviriez','Glâne',90.0],
+['Ursy','Glâne',90.0],
+['Villaz-Saint-Pierre','Glâne',100.0],
+['Villorsonnens','Glâne',100.0],
+['Vuisternens-devant-Romont','Glâne',90.0],
+['Bas-Intyamon','Gruyère',100.0],
+['Botterens','Gruyère',100.0],
+['Broc','Gruyère',80.0],
+['Bulle','Gruyère',75.0],
+['Châtel-sur-Montsalvens','Gruyère',100.0],
+['Corbières','Gruyère',100.0],
+['Crésuz','Gruyère',100.0],
+['Echarlens','Gruyère',90.0],
+['Grandvillard','Gruyère',100.0],
+['Gruyères','Gruyère',85.0],
+['Hauteville','Gruyère',95.0],
+['Haut-Intyamon','Gruyère',100.0],
+['Jaun','Gruyère',100.0],
+['Le Pâquier (FR)','Gruyère',100.0],
+['Marsens','Gruyère',85.0],
+['Morlon','Gruyère',90.0],
+['Pont-en-Ogoz','Gruyère',90.0],
+['Pont-la-Ville','Gruyère',95.0],
+['Riaz','Gruyère',80.0],
+['Sâles','Gruyère',80.0],
+['Sorens','Gruyère',95.0],
+['Val-de-Charmey','Gruyère',90.0],
+['Vaulruz','Gruyère',85.0],
+['Vuadens','Gruyère',80.0],
+['Barberêche / Bärfischen','Lac',90.0],
+['Courgevaux','Lac',80.0],
+['Courtepin','Lac',85.0],
+['Cressier (FR)','Lac',90.0],
+['Fräschels','Lac',90.0],
+['Greng','Lac',80.0],
+['Gurmels','Lac',85.0],
+['Kerzers','Lac',80.0],
+['Meyriez / Merlach','Lac',80.0],
+['Misery-Courtion','Lac',85.0],
+['Mont-Vully','Lac',80.0],
+['Morat / Murten','Lac',80.0],
+['Muntelier','Lac',75.0],
+['Ried bei Kerzers','Lac',90.0],
+['Ulmiz','Lac',90.0],
+['Autigny','Sarine',90.0],
+['Avry','Sarine',80.0],
+['Belfaux','Sarine',80.0],
+['Chénens','Sarine',90.0],
+['Corminboeuf','Sarine',80.0],
+['Cottens (FR)','Sarine',90.0],
+['Düdingen','Sarine',80.0],
+['Ferpicloz','Sarine',100.0],
+['Fribourg','Sarine',82.8],
+['Gibloux','Sarine',85.0],
+['Givisiez','Sarine',80.0],
+['Granges-Paccot','Sarine',75.0],
+['Grolley','Sarine',85.0],
+['Hauterive (FR)','Sarine',80.0],
+['La Brillaz','Sarine',90.0],
+['La Sonnaz','Sarine',85.0],
+['Le Mouret','Sarine',85.0],
+['Marly','Sarine',80.0],
+['Matran','Sarine',80.0],
+['Neyruz (FR)','Sarine',80.0],
+['Pierrafortscha','Sarine',100.0],
+['Ponthaux','Sarine',90.0],
+['Prez','Sarine',85.0],
+['Saint-Ursen','Sarine',90.0],
+['Senèdes','Sarine',100.0],
+['Tafers','Sarine',80.0],
+['Treyvaux','Sarine',90.0],
+['Ueberstorf','Sarine',85.0],
+['Villars-sur-Glâne','Sarine',80.0],
+['Wünnewil-Flamatt','Sarine',80.0],
+['Alterswil','Singine',90.0],
+['Bösingen','Singine',80.0],
+['Giffers','Singine',90.0],
+['Heitenried','Singine',90.0],
+['Plaffeien','Singine',90.0],
+['Plasselb','Singine',100.0],
+['Rechthalten','Singine',90.0],
+['Schmitten (FR)','Singine',80.0],
+['St. Silvester','Singine',100.0],
+['St. Ursen','Singine',90.0],
+['Tentlingen','Singine',85.0],
+['Attalens','Veveyse',85.0],
+['Bossonnens','Veveyse',85.0],
+['Châtel-Saint-Denis','Veveyse',80.0],
+['La Verrerie','Veveyse',100.0],
+['Remaufens','Veveyse',90.0],
+['Semsales','Veveyse',90.0]
+];
+
+const DATA_BE = [
+['Aarberg','Seeland',1.74],
+['Aarwangen','Oberaargau',1.89],
+['Adelboden','Frutigen-Niedersimmental',1.66],
+['Aegerten','Biel/Bienne',1.58],
+['Aefligen','Emmental',1.69],
+['Affoltern im Emmental','Emmental',1.75],
+['Alchenstorf','Emmental',1.69],
+['Allmendingen','Bern-Mittelland',1.54],
+['Amsoldingen','Thun',1.65],
+['Arch','Seeland',1.74],
+['Arni','Bern-Mittelland',1.64],
+['Attiswil','Oberaargau',1.69],
+['Auswil','Oberaargau',1.89],
+['Bannwil','Oberaargau',1.69],
+['Bargen','Seeland',1.74],
+['Baettwil','Seeland',1.74],
+['Beatenberg','Interlaken-Oberhasli',1.69],
+['Belp','Bern-Mittelland',1.63],
+['Bern','Bern-Mittelland',1.54],
+['Bettenhausen','Oberaargau',1.79],
+['Biel/Bienne','Biel/Bienne',1.66],
+['Biglen','Emmental',1.69],
+['Bleienbach','Oberaargau',1.79],
+['Blumenstein','Thun',1.69],
+['Bolligen','Bern-Mittelland',1.54],
+['Boltigen','Obersimmental-Saanen',1.84],
+['Bowil','Emmental',1.74],
+['Bramberg','Oberaargau',1.79],
+['Brienz','Interlaken-Oberhasli',1.65],
+['Brienzwiler','Interlaken-Oberhasli',1.69],
+['Bruegg','Biel/Bienne',1.58],
+['Bruegg bei Biel','Biel/Bienne',1.58],
+['Buchholterberg','Thun',1.69],
+['Bueren an der Aare','Seeland',1.74],
+['Bueren zum Hof','Bern-Mittelland',1.64],
+['Buehl','Seeland',1.74],
+['Buerglen','Oberaargau',1.79],
+['Buetigen','Seeland',1.74],
+['Burgistein','Bern-Mittelland',1.63],
+['Burgdorf','Emmental',1.64],
+['Busswil bei Bueren','Seeland',1.74],
+['Clavaleyres','Seeland',1.74],
+['Daerstetten','Obersimmental-Saanen',1.79],
+['Diemtigen','Frutigen-Niedersimmental',1.74],
+['Dotzigen','Seeland',1.74],
+['Duerrenroth','Emmental',1.89],
+['Eggiwil','Emmental',1.79],
+['Eich','Seeland',1.74],
+['Eriz','Thun',1.74],
+['Erlach','Seeland',1.69],
+['Erlenbach im Simmental','Frutigen-Niedersimmental',1.74],
+['Ersigen','Emmental',1.69],
+['Eriswil','Oberaargau',1.89],
+['Evilard','Biel/Bienne',1.58],
+['Fahrni','Thun',1.69],
+['Ferenbalm','Bern-Mittelland',1.69],
+['Finsterhennen','Seeland',1.74],
+['Forst-Laengenbuehl','Thun',1.69],
+['Fraubrunnen','Bern-Mittelland',1.64],
+['Frauenkappelen','Bern-Mittelland',1.59],
+['Frutigen','Frutigen-Niedersimmental',1.66],
+['Gadmen','Interlaken-Oberhasli',1.79],
+['Gampelen','Seeland',1.74],
+['Gerzensee','Bern-Mittelland',1.59],
+['Goldiwil','Thun',1.59],
+['Gontenschwil','Oberaargau',1.79],
+['Gondiswil','Oberaargau',1.89],
+['Graben','Seeland',1.74],
+['Grindelwald','Interlaken-Oberhasli',1.49],
+['Grossaffoltern','Seeland',1.69],
+['Grosshoechstetten','Bern-Mittelland',1.64],
+['Gruenen','Emmental',1.79],
+['Gsteig bei Gstaad','Obersimmental-Saanen',1.74],
+['Gstaad','Obersimmental-Saanen',1.45],
+['Guendlischwand','Interlaken-Oberhasli',1.69],
+['Guggisberg','Bern-Mittelland',1.79],
+['Guttannen','Interlaken-Oberhasli',1.84],
+['Habkern','Interlaken-Oberhasli',1.79],
+['Hasle bei Burgdorf','Emmental',1.69],
+['Hasliberg','Interlaken-Oberhasli',1.74],
+['Heiligenschwendi','Thun',1.64],
+['Heimberg','Thun',1.59],
+['Heimenhausen','Oberaargau',1.79],
+['Heimiswil','Emmental',1.74],
+['Herbligen','Bern-Mittelland',1.64],
+['Herzogenbuchsee','Oberaargau',1.74],
+['Hilterfingen','Thun',1.49],
+['Hindelbankk','Emmental',1.64],
+['Hindelbank','Emmental',1.64],
+['Hofstetten bei Brienz','Interlaken-Oberhasli',1.69],
+['Homberg','Thun',1.69],
+['Horrenbach-Buchen','Thun',1.79],
+['Huttwil','Oberaargau',1.89],
+['Iffwil','Bern-Mittelland',1.64],
+['Inkwil','Oberaargau',1.79],
+['Innertkirchen','Interlaken-Oberhasli',1.69],
+['Ins','Seeland',1.69],
+['Interlaken','Interlaken-Oberhasli',1.55],
+['Ipsach','Biel/Bienne',1.58],
+['Iseltwald','Interlaken-Oberhasli',1.59],
+['Ittigen','Bern-Mittelland',1.54],
+['Jaberg','Bern-Mittelland',1.64],
+['Jegenstorf','Bern-Mittelland',1.54],
+['Kandergrund','Frutigen-Niedersimmental',1.74],
+['Kandersteg','Frutigen-Niedersimmental',1.59],
+['Kaufdorf','Bern-Mittelland',1.64],
+['Kehrsatz','Bern-Mittelland',1.59],
+['Kirchberg','Emmental',1.69],
+['Kirchdorf','Bern-Mittelland',1.63],
+['Kirchlindach','Bern-Mittelland',1.54],
+['Koeniz','Bern-Mittelland',1.54],
+['Koppigen','Emmental',1.74],
+['Krattigen','Frutigen-Niedersimmental',1.74],
+['Krauchthal','Emmental',1.69],
+['Kriechenwil','Bern-Mittelland',1.69],
+['La Neuveville','Biel/Bienne',1.79],
+['Langenthal','Oberaargau',1.7],
+['Langnau im Emmental','Emmental',1.79],
+['Lauenen','Obersimmental-Saanen',1.59],
+['Lauperswil','Emmental',1.79],
+['Lauterbrunnen','Interlaken-Oberhasli',1.54],
+['Leissigen','Frutigen-Niedersimmental',1.69],
+['Lenk','Obersimmental-Saanen',1.49],
+['Lengnau','Biel/Bienne',1.74],
+['Leuzigen','Seeland',1.74],
+['Ligerz','Biel/Bienne',1.64],
+['Linden','Emmental',1.74],
+['Lotzwil','Oberaargau',1.74],
+['Lueterswil-Gaechtiwil','Seeland',1.74],
+['Luetzelflueh','Emmental',1.74],
+['Lyss','Seeland',1.64],
+['Lyssach','Emmental',1.59],
+['Madiswil','Oberaargau',1.79],
+['Malleray','Jura bernois',1.89],
+['Matten bei Interlaken','Interlaken-Oberhasli',1.59],
+['Meikirch','Bern-Mittelland',1.54],
+['Meiringen','Interlaken-Oberhasli',1.69],
+['Melchnau','Oberaargau',1.79],
+['Merligen','Thun',1.54],
+['Merzligen','Seeland',1.74],
+['Messtetten','Biel/Bienne',1.74],
+['Moosseedorf','Bern-Mittelland',1.54],
+['Moutier','Jura bernois',2.04],
+['Muehleberg','Bern-Mittelland',1.59],
+['Muenchenbuchsee','Bern-Mittelland',1.54],
+['Muenchenwiler','Seeland',1.69],
+['Muensingen','Bern-Mittelland',1.54],
+['Muentschemier','Seeland',1.74],
+['Muri bei Bern','Bern-Mittelland',1.49],
+['Nidau','Biel/Bienne',1.66],
+['Niedermuhlern','Bern-Mittelland',1.69],
+['Niederoenz','Oberaargau',1.74],
+['Niederried bei Interlaken','Interlaken-Oberhasli',1.69],
+['Niederried bei Kallnach','Seeland',1.74],
+['Niederstocken','Thun',1.69],
+['Nods','Jura bernois',1.89],
+['Oberbalm','Bern-Mittelland',1.59],
+['Oberburg','Emmental',1.64],
+['Oberdiessbach','Bern-Mittelland',1.64],
+['Oberhof','Oberaargau',1.79],
+['Oberhofen am Thunersee','Thun',1.49],
+['Oberlangenegg','Thun',1.69],
+['Oberoenzt','Oberaargau',1.74],
+['Oberstocken','Thun',1.69],
+['Oberthal','Emmental',1.74],
+['Oberwil bei Buerenb','Seeland',1.74],
+['Ochlenberg','Oberaargau',1.89],
+['Oppligen','Bern-Mittelland',1.64],
+['Orpund','Biel/Bienne',1.64],
+['Ostermundigen','Bern-Mittelland',1.54],
+['Pieterlen','Biel/Bienne',1.74],
+['Port','Biel/Bienne',1.58],
+['Radelfingen','Seeland',1.74],
+['Rapperswil','Seeland',1.69],
+['Reconvilier','Jura bernois',1.94],
+['Reichenbach im Kandertal','Frutigen-Niedersimmental',1.74],
+['Renan','Jura bernois',1.89],
+['Riggisberg','Bern-Mittelland',1.69],
+['Ringgenberg','Interlaken-Oberhasli',1.64],
+['Roggwil','Oberaargau',1.74],
+['Rohrbach','Oberaargau',1.84],
+['Roemerswil','Bern-Mittelland',1.64],
+['Rothenbuehrl','Emmental',1.79],
+['Rubigen','Bern-Mittelland',1.54],
+['Ruederswil','Emmental',1.79],
+['Rueegsau','Emmental',1.74],
+['Rueschegg','Bern-Mittelland',1.79],
+['Rueti bei Buerenb','Seeland',1.74],
+['Ruetschelen','Oberaargau',1.79],
+['Saanen','Obersimmental-Saanen',1.45],
+['Saicourt','Jura bernois',1.94],
+['Saint-Imier','Jura bernois',1.94],
+['Schangnau','Emmental',1.84],
+['Schalunen','Seeland',1.74],
+['Schattenhalb','Interlaken-Oberhasli',1.74],
+['Scheunen','Bern-Mittelland',1.54],
+['Schieferhau','Interlaken-Oberhasli',1.69],
+['Schwarzenburg','Bern-Mittelland',1.69],
+['Seedorf','Seeland',1.69],
+['Seeberg','Oberaargau',1.79],
+['Sigriswil','Thun',1.64],
+['Sonceboz-Sombeval','Jura bernois',1.89],
+['Spiez','Frutigen-Niedersimmental',1.54],
+['Steffisburg','Thun',1.59],
+['Stettlen','Bern-Mittelland',1.49],
+['Stocken-Hoefen','Thun',1.69],
+['Sumiswald','Emmental',1.79],
+['Sundlauenen','Interlaken-Oberhasli',1.64],
+['Tavannes','Jura bernois',1.94],
+['Thierachern','Thun',1.59],
+['Thoerigen','Oberaargau',1.74],
+['Thun','Thun',1.59],
+['Thunal','Thun',1.59],
+['Toffen','Bern-Mittelland',1.59],
+['Trachselwald','Emmental',1.79],
+['Tramelan','Jura bernois',1.94],
+['Treiten','Seeland',1.74],
+['Trub','Emmental',1.89],
+['Trubschachen','Emmental',1.79],
+['Tschugg','Seeland',1.74],
+['Twann-Tuescherz','Biel/Bienne',1.64],
+['Uebeschi','Thun',1.64],
+['Uetendorf','Thun',1.59],
+['Unterseen','Interlaken-Oberhasli',1.55],
+['Unterlangenegg','Thun',1.69],
+['Ursenbach','Oberaargau',1.89],
+['Urtenen-Schoenbuehl','Bern-Mittelland',1.54],
+['Uttigen','Thun',1.59],
+['Utzenstorf','Emmental',1.64],
+['Vechigen','Bern-Mittelland',1.59],
+['Villeret','Jura bernois',1.89],
+['Wachseldorn','Thun',1.74],
+['Wahlern','Bern-Mittelland',1.69],
+['Wald','Emmental',1.79],
+['Walkringen','Emmental',1.69],
+['Walperswil','Seeland',1.74],
+['Wangen an der Aare','Oberaargau',1.74],
+['Wangenried','Oberaargau',1.79],
+['Wattenwil','Thun',1.69],
+['Wengi','Seeland',1.74],
+['Wichtrach','Bern-Mittelland',1.59],
+['Wiedlisbach','Oberaargau',1.69],
+['Wiggiswil','Bern-Mittelland',1.54],
+['Wilderswil','Interlaken-Oberhasli',1.59],
+['Wileroltigen','Seeland',1.69],
+['Wimmis','Frutigen-Niedersimmental',1.69],
+['Wohlen bei Bern','Bern-Mittelland',1.49],
+['Worb','Bern-Mittelland',1.54],
+['Worben','Seeland',1.69],
+['Wynau','Oberaargau',1.69],
+['Wynigen','Emmental',1.74],
+['Wyssachen','Emmental',1.84],
+['Zaeziwiil','Bern-Mittelland',1.59],
+['Zollbruck','Emmental',1.74],
+['Zollikofen','Bern-Mittelland',1.54],
+['Zweisimmen','Obersimmental-Saanen',1.69],
+['Zwieselberg','Thun',1.64]
+];
+
+// ===== TABS =====
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-' + tab.dataset.canton).classList.add('active');
+  });
+});
+
+// ===== RENDER HELPERS =====
+function barColor(ratio) {
+  const r = Math.round(255 * ratio);
+  const g = Math.round(200 * (1 - ratio));
+  return `rgb(${r},${g},60)`;
+}
+
+function renderTable(tableId, data, cantonColor, unit) {
+  const tbody = document.querySelector('#' + tableId + ' tbody');
+  const rates = data.map(d => d[2]);
+  const min = Math.min(...rates);
+  const max = Math.max(...rates);
+  const range = max - min || 1;
+
+  tbody.innerHTML = data.map(d => {
+    const ratio = (d[2] - min) / range;
+    const barW = 20 + ratio * 60;
+    return `<tr>
+      <td><strong>${d[0]}</strong></td>
+      <td>${d[1]}</td>
+      <td><span class="tax-bar" style="width:${barW}px;background:${barColor(ratio)}"></span>${d[2]}${unit}</td>
+    </tr>`;
+  }).join('');
+
+  return { min, max, count: data.length };
+}
+
+function setupSearch(inputId, tableId, data, cantonColor, unit) {
+  const input = document.getElementById(inputId);
+  input.addEventListener('input', () => {
+    const q = input.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const filtered = data.filter(d =>
+      d[0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(q) ||
+      d[1].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(q)
+    );
+    renderTable(tableId, filtered, cantonColor, unit);
+  });
+}
+
+function setupSort(tableId, data, cantonColor, unit) {
+  const ths = document.querySelectorAll('#' + tableId + ' thead th');
+  let sortCol = 'commune';
+  let sortAsc = true;
+
+  ths.forEach(th => {
+    th.addEventListener('click', () => {
+      const col = th.dataset.sort;
+      if (sortCol === col) { sortAsc = !sortAsc; } else { sortCol = col; sortAsc = true; }
+      ths.forEach(t => t.classList.remove('sorted'));
+      th.classList.add('sorted');
+      th.querySelector('.sort-arrow').textContent = sortAsc ? '▲' : '▼';
+
+      const idx = col === 'commune' ? 0 : col === 'district' ? 1 : 2;
+      data.sort((a, b) => {
+        if (idx === 2) return sortAsc ? a[2] - b[2] : b[2] - a[2];
+        return sortAsc ? a[idx].localeCompare(b[idx], 'fr') : b[idx].localeCompare(a[idx], 'fr');
+      });
+      renderTable(tableId, data, cantonColor, unit);
+    });
+  });
+}
+
+// ===== INIT CANTON TABLES =====
+function initCanton(tableId, data, searchId, countId, rangeId, color, unit) {
+  data.sort((a, b) => a[0].localeCompare(b[0], 'fr'));
+  const stats = renderTable(tableId, data, color, unit);
+  document.getElementById(countId).textContent = stats.count;
+  document.getElementById(rangeId).textContent = stats.min + unit + ' / ' + stats.max + unit;
+  setupSearch(searchId, tableId, data, color, unit);
+  setupSort(tableId, data, color, unit);
+}
+
+initCanton('table-vd', DATA_VD, 'search-vd', 'count-vd', 'range-vd', 'vd', ' %');
+initCanton('table-fr', DATA_FR, 'search-fr', 'count-fr', 'range-fr', 'fr', ' %');
+initCanton('table-be', DATA_BE, 'search-be', 'count-be', 'range-be', 'be', '');
+
+// ===== COMPARE PANEL =====
+function cantonStats(data, label, color, coeff) {
+  const rates = data.map(d => d[2]);
+  const avg = (rates.reduce((a, b) => a + b, 0) / rates.length).toFixed(1);
+  const min = Math.min(...rates);
+  const max = Math.max(...rates);
+  return `<div class="stat-card">
+    <span class="canton-badge ${color}">${label}</span>
+    <div class="big">${avg}</div>
+    <div class="sub">Taux moyen communal</div>
+    <div style="margin-top:.5rem;font-size:.8rem;">
+      <div>Min: <strong>${min}</strong> — Max: <strong>${max}</strong></div>
+      <div>${data.length} communes</div>
+      <div style="margin-top:.3rem;color:var(--muted)">Coeff. cantonal: ${coeff}</div>
+    </div>
+  </div>`;
+}
+
+document.getElementById('canton-summary').innerHTML =
+  cantonStats(DATA_VD, 'VD', 'vd', '155 %') +
+  cantonStats(DATA_FR, 'FR', 'fr', '96 %') +
+  cantonStats(DATA_BE, 'BE', 'be', '2.975');
+
+// Top 5 per canton
+function topN(data, canton, unit, n, asc) {
+  const sorted = [...data].sort((a, b) => asc ? a[2] - b[2] : b[2] - a[2]);
+  return sorted.slice(0, n).map(d => ({
+    commune: d[0], canton, district: d[1], rate: d[2], unit
+  }));
+}
+
+function renderTopTable(tableId, rows) {
+  document.querySelector('#' + tableId + ' tbody').innerHTML = rows.map(r =>
+    `<tr><td><strong>${r.commune}</strong></td><td><span class="canton-badge ${r.canton.toLowerCase()}">${r.canton}</span></td><td>${r.district}</td><td>${r.rate}${r.unit}</td></tr>`
+  ).join('');
+}
+
+const low = [
+  ...topN(DATA_VD, 'VD', ' %', 5, true),
+  ...topN(DATA_FR, 'FR', ' %', 5, true),
+  ...topN(DATA_BE, 'BE', '', 5, true)
+];
+const high = [
+  ...topN(DATA_VD, 'VD', ' %', 5, false),
+  ...topN(DATA_FR, 'FR', ' %', 5, false),
+  ...topN(DATA_BE, 'BE', '', 5, false)
+];
+renderTopTable('top5-low', low);
+renderTopTable('top5-high', high);
+</script>
+</body>
+</html>
