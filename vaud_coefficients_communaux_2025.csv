@@ -1,0 +1,309 @@
+Commune,District,Coefficient_communal_pct
+Aigle,Aigle,79.0
+Bex,Aigle,79.0
+Chessel,Aigle,73.0
+Corbeyrier,Aigle,80.0
+Gryon,Aigle,73.5
+Lavey-Morcles,Aigle,75.0
+Leysin,Aigle,74.0
+Noville,Aigle,72.0
+Ollon,Aigle,71.0
+Ormont-Dessous,Aigle,79.0
+Ormont-Dessus,Aigle,74.0
+Rennaz,Aigle,63.0
+Roche (VD),Aigle,74.0
+Villeneuve (VD),Aigle,77.0
+Yvorne,Aigle,72.0
+Avenches,Broye-Vully,79.0
+Boulens,Broye-Vully,76.0
+Bussy-sur-Moudon,Broye-Vully,79.0
+Cerniaz,Broye-Vully,79
+Champtauroz,Broye-Vully,78.0
+Chapelle-sur-Moudon,Broye-Vully,79
+Chavannes-sur-Moudon,Broye-Vully,79.5
+Chesalles-sur-Moudon,Broye-Vully,79
+Chevroux,Broye-Vully,76.5
+Combremont-le-Grand,Broye-Vully,78
+Combremont-le-Petit,Broye-Vully,78
+Corcelles-le-Jorat,Broye-Vully,75.5
+Corcelles-près-Payerne,Broye-Vully,79.0
+Cremin,Broye-Vully,79
+Cudrefin,Broye-Vully,81.0
+Curtilles,Broye-Vully,77.0
+Denezy,Broye-Vully,78
+Dompierre (VD),Broye-Vully,79.0
+Faoug,Broye-Vully,76.0
+Ferlens,Broye-Vully,76
+Grandcour,Broye-Vully,79.0
+Granges-près-Marnand,Broye-Vully,79.0
+Henniez,Broye-Vully,75.0
+Hermenches,Broye-Vully,75.5
+Jorat-Menthue,Broye-Vully,76.0
+Jorat-Mézières,Broye-Vully,76.0
+Lovatens,Broye-Vully,79.0
+Lucens,Broye-Vully,79.0
+Missy,Broye-Vully,73.0
+Montanaire,Broye-Vully,76.0
+Montilliez,Broye-Vully,76
+Moudon,Broye-Vully,79.0
+Mézières (FR),Broye-Vully,76
+Neyruz-sur-Moudon,Broye-Vully,79
+Oleyres,Broye-Vully,77.0
+Payerne,Broye-Vully,79.5
+Peyres-Possens,Broye-Vully,78
+Prévonloup,Broye-Vully,78.0
+Ropraz,Broye-Vully,75.5
+Rossenges,Broye-Vully,78.0
+Sarzens,Broye-Vully,77
+Sottens,Broye-Vully,76
+Syens,Broye-Vully,78.0
+Thierrens,Broye-Vully,76.0
+Tréytorrens (Payerne),Broye-Vully,79.0
+Valbroye,Broye-Vully,77.0
+Villars-le-Comte,Broye-Vully,79.0
+Vuissens,Broye-Vully,79
+Vulliens,Broye-Vully,77.0
+Vully-les-Lacs,Broye-Vully,75.0
+Assens,Gros-de-Vaud,73.0
+Bercher,Gros-de-Vaud,76.0
+Bettens,Gros-de-Vaud,70
+Bioley-Orjulaz,Gros-de-Vaud,72.0
+Bottens,Gros-de-Vaud,70.0
+Boussens,Gros-de-Vaud,70
+Bretigny-sur-Morrens,Gros-de-Vaud,68.0
+Cheseaux-sur-Lausanne,Gros-de-Vaud,65
+Cugy (VD),Gros-de-Vaud,66.0
+Daillens,Gros-de-Vaud,69.0
+Echallens,Gros-de-Vaud,72.0
+Essertines-sur-Yverdon,Gros-de-Vaud,73.0
+Etagnières,Gros-de-Vaud,67.0
+Fey,Gros-de-Vaud,73.0
+Goumoëns,Gros-de-Vaud,73.0
+Jouxtens-Mézery,Gros-de-Vaud,58
+Le Mont-sur-Lausanne,Gros-de-Vaud,67
+Morrens (VD),Gros-de-Vaud,66.5
+Oppens,Gros-de-Vaud,78.0
+Oulens-sous-Echallens,Gros-de-Vaud,72.0
+Pailly,Gros-de-Vaud,76.0
+Penthaz,Gros-de-Vaud,71.0
+Poliez-Pittet,Gros-de-Vaud,73.0
+Poliez-le-Grand,Gros-de-Vaud,73
+Romanel-sur-Lausanne,Gros-de-Vaud,65
+Rueyres,Gros-de-Vaud,75.0
+Saint-Barthélemy (VD),Gros-de-Vaud,72.0
+Sullens,Gros-de-Vaud,68.0
+Vuarrens,Gros-de-Vaud,74.0
+Agiez,Jura-Nord vaudois,75.0
+Arnex-sur-Orbe,Jura-Nord vaudois,74
+Ballaigues,Jura-Nord vaudois,77.0
+Baulmes,Jura-Nord vaudois,79.5
+Bavois,Jura-Nord vaudois,74.0
+Belmont-sur-Yverdon,Jura-Nord vaudois,74.0
+Bioley-Magnoux,Jura-Nord vaudois,75.0
+Bofflens,Jura-Nord vaudois,76
+Bonvillars,Jura-Nord vaudois,75
+Bretonnières,Jura-Nord vaudois,76
+Bullet,Jura-Nord vaudois,78.0
+Chamblon,Jura-Nord vaudois,72.0
+Champagne,Jura-Nord vaudois,74.0
+Champvent,Jura-Nord vaudois,74
+Chavannes-le-Chêne,Jura-Nord vaudois,79.0
+Cheseaux-Noréaz,Jura-Nord vaudois,72.0
+Chêne-Pâquier,Jura-Nord vaudois,79.0
+Concise,Jura-Nord vaudois,78.0
+Corcelles-près-Concise,Jura-Nord vaudois,76.0
+Cronay,Jura-Nord vaudois,74.0
+Croy,Jura-Nord vaudois,76.0
+Cuarny,Jura-Nord vaudois,73.0
+Donneloye,Jura-Nord vaudois,79.0
+Démoret,Jura-Nord vaudois,78.0
+Essert-Pittet,Jura-Nord vaudois,74
+Fiez,Jura-Nord vaudois,76.0
+Fontaines-sur-Grandson,Jura-Nord vaudois,77.0
+Fontanezier,Jura-Nord vaudois,79
+Giez,Jura-Nord vaudois,74.0
+Grandevent,Jura-Nord vaudois,77
+Grandson,Jura-Nord vaudois,77.5
+Gressy,Jura-Nord vaudois,76
+Juriens,Jura-Nord vaudois,76.0
+L'Abbaye,Jura-Nord vaudois,74.0
+L'Abergement,Jura-Nord vaudois,76.0
+La Praz,Jura-Nord vaudois,75.0
+Le Chenit,Jura-Nord vaudois,68.0
+Le Lieu,Jura-Nord vaudois,72.0
+Les Clées,Jura-Nord vaudois,77.0
+Lignerolle,Jura-Nord vaudois,76.5
+Mathod,Jura-Nord vaudois,72.0
+Mauborget,Jura-Nord vaudois,79.0
+Molondin,Jura-Nord vaudois,79.0
+Montagny-près-Yverdon,Jura-Nord vaudois,73.0
+Montcherand,Jura-Nord vaudois,76.0
+Mutrux,Jura-Nord vaudois,76.0
+Mézery-près-Donneloye,Jura-Nord vaudois,78
+Novalles,Jura-Nord vaudois,76.0
+Onnens (VD),Jura-Nord vaudois,75.0
+Orbe,Jura-Nord vaudois,76.5
+Orges,Jura-Nord vaudois,75.0
+Orzens,Jura-Nord vaudois,74.0
+Pomy,Jura-Nord vaudois,73.0
+Prahins,Jura-Nord vaudois,77
+Premier,Jura-Nord vaudois,77.0
+Provence,Jura-Nord vaudois,75.0
+Rances,Jura-Nord vaudois,76.0
+Romainmôtier-Envy,Jura-Nord vaudois,76.0
+Rovray,Jura-Nord vaudois,79.0
+Sainte-Croix,Jura-Nord vaudois,81.0
+Sergey,Jura-Nord vaudois,77.0
+Suchy,Jura-Nord vaudois,74
+Suscévaz,Jura-Nord vaudois,74.0
+Treycovagnes,Jura-Nord vaudois,73.0
+Tévenon,Jura-Nord vaudois,79.0
+Valeyres-sous-Montagny,Jura-Nord vaudois,72.0
+Valeyres-sous-Rances,Jura-Nord vaudois,74.0
+Vallorbe,Jura-Nord vaudois,77.0
+Vaulion,Jura-Nord vaudois,76.0
+Villars-Epeney,Jura-Nord vaudois,79.0
+Vugelles-La Mothe,Jura-Nord vaudois,79.0
+Vuiteboeuf,Jura-Nord vaudois,78
+Yverdon-les-Bains,Jura-Nord vaudois,79.5
+Yvonand,Jura-Nord vaudois,77.0
+Lausanne,Lausanne,79.0
+Belmont-sur-Lausanne,Lavaux-Oron,66
+Bourg-en-Lavaux,Lavaux-Oron,66.0
+Chexbres,Lavaux-Oron,69.0
+Essertes,Lavaux-Oron,77.0
+Forel (Lavaux),Lavaux-Oron,72.0
+Lutry,Lavaux-Oron,62.0
+Maracon,Lavaux-Oron,77.0
+Montpreveyres,Lavaux-Oron,76.0
+Oron,Lavaux-Oron,76.0
+Puidoux,Lavaux-Oron,73.0
+Pully,Lavaux-Oron,65.5
+Rivaz,Lavaux-Oron,67.0
+Saint-Saphorin (Lavaux),Lavaux-Oron,67.0
+Savigny,Lavaux-Oron,71.0
+Servion,Lavaux-Oron,74.0
+Aclens,Morges,65.0
+Apples,Morges,73.5
+Aubonne,Morges,73.0
+Ballens,Morges,74.0
+Berolle,Morges,75.0
+Bière,Morges,72.0
+Bougy-Villars,Morges,67.0
+Buchillon,Morges,60.0
+Chavannes-le-Veyron,Morges,78.0
+Chigny,Morges,62.0
+Clarmont,Morges,73.0
+Colombier (VD),Morges,73.0
+Cossonay,Morges,72.5
+Cottens (VD),Morges,74.0
+Denens,Morges,66.0
+Denges,Morges,61.0
+Dizy,Morges,72
+Echichens,Morges,63.0
+Etoy,Morges,59.0
+Ferreyres,Morges,73.0
+Gimel,Morges,74.0
+Grancy,Morges,74
+Hautemorges,Morges,73.0
+L'Isle,Morges,76.5
+La Sarraz,Morges,73.0
+Lavigny,Morges,66
+Lonay,Morges,66.0
+Lully (VD),Morges,66.0
+Lussy-sur-Morges,Morges,67.0
+Mauraz,Morges,77.0
+Mex (VD),Morges,66
+Moiry,Morges,74.0
+Mollens (VD),Morges,74.0
+Mont-la-Ville,Morges,76.0
+Montricher,Morges,74.0
+Morges,Morges,71.5
+Orny,Morges,73.0
+Pampigny,Morges,73
+Pompaples,Morges,71.0
+Préverenges,Morges,62.5
+Reverolle,Morges,74.0
+Romanel-sur-Morges,Morges,72.0
+Saint-Livres,Morges,71.0
+Saint-Oyens,Morges,73.0
+Saint-Prex,Morges,63.0
+Saubraz,Morges,74.0
+Senarclens,Morges,73.0
+Sévery,Morges,72.0
+Tolochenaz,Morges,63.0
+Vaux-sur-Morges,Morges,71.0
+Villars-sous-Yens,Morges,70
+Vufflens-la-Ville,Morges,68.0
+Vufflens-le-Château,Morges,66.0
+Vullierens,Morges,70
+Yens,Morges,71.0
+Arnex-sur-Nyon,Nyon,63
+Arzier-Le Muids,Nyon,68.0
+Bassins,Nyon,69.0
+Begnins,Nyon,63.0
+Bogis-Bossey,Nyon,55.0
+Borex,Nyon,62.0
+Bursinel,Nyon,62.0
+Bursins,Nyon,66.0
+Burtigny,Nyon,68.0
+Chavannes-de-Bogis,Nyon,55.0
+Chavannes-des-Bois,Nyon,55.0
+Chéserex,Nyon,62.0
+Coinsins,Nyon,60.0
+Commugny,Nyon,59.5
+Coppet,Nyon,62.0
+Crans-près-Céligny,Nyon,56.0
+Crassier,Nyon,56.0
+Crozet,Nyon,62
+Duillier,Nyon,62.0
+Dully,Nyon,62
+Essertines-sur-Rolle,Nyon,68
+Eysins,Nyon,59.0
+Founex,Nyon,56.0
+Genolier,Nyon,62.0
+Gilly,Nyon,65.0
+Gingins,Nyon,64.0
+Givrins,Nyon,64.0
+Gland,Nyon,65.0
+Grens,Nyon,63.0
+La Rippe,Nyon,58
+Le Vaud,Nyon,70.0
+Longirod,Nyon,72.0
+Luins,Nyon,63.0
+Marchissy,Nyon,70.0
+Mies,Nyon,50.0
+Mont-sur-Rolle,Nyon,65.0
+Nyon,Nyon,69.0
+Perroy,Nyon,62.0
+Prangins,Nyon,61.5
+Rolle,Nyon,65.0
+Saint-Cergue,Nyon,72.0
+Saint-George,Nyon,72.0
+Signy-Avenex,Nyon,59.0
+Tannay,Nyon,56
+Tartegnin,Nyon,63.0
+Trélex,Nyon,62.0
+Vich,Nyon,60.0
+Vinzel,Nyon,62.0
+Bussigny,Ouest lausannois,65.0
+Chavannes-près-Renens,Ouest lausannois,72.0
+Crissier,Ouest lausannois,62.0
+Ecublens (VD),Ouest lausannois,68.0
+Prilly,Ouest lausannois,73.0
+Renens (VD),Ouest lausannois,76.0
+Saint-Sulpice (VD),Ouest lausannois,60.0
+Villars-Sainte-Croix,Ouest lausannois,60.0
+Blonay - Saint-Légier,Riviera-Pays-d'Enhaut,68.0
+Chardonne,Riviera-Pays-d'Enhaut,64.5
+Château-d'Oex,Riviera-Pays-d'Enhaut,78.0
+Corseaux,Riviera-Pays-d'Enhaut,60.0
+Corsier-sur-Vevey,Riviera-Pays-d'Enhaut,68.0
+Jongny,Riviera-Pays-d'Enhaut,64.0
+La Tour-de-Peilz,Riviera-Pays-d'Enhaut,71.0
+Montreux,Riviera-Pays-d'Enhaut,73.5
+Rossinière,Riviera-Pays-d'Enhaut,79.0
+Rougemont,Riviera-Pays-d'Enhaut,74.0
+Saint-Légier-La Chiésaz,Riviera-Pays-d'Enhaut,68
+Vevey,Riviera-Pays-d'Enhaut,79.5
+Veytaux,Riviera-Pays-d'Enhaut,69.0
